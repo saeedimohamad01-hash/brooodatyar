@@ -1,0 +1,18 @@
+{
+  "name": "boroodatyar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boroodatyar refrigeration repair management app",
+  "scripts": {
+    "build": "node -e \"console.log('Static web app ready')\"",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}

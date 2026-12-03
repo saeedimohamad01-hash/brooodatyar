@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f28c00">
+<title>برودت‌یار | مدیریت تعمیرات برودتی</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--orange:#f28c00;--orange2:#ffad26;--navy:#12365a;--ink:#17283a;--muted:#6b7785;--bg:#fff8ed;--line:#eadfce;--green:#16845b;--red:#b93838}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:82px}
+header{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#182d48;padding:20px 16px 18px;border-radius:0 0 24px 24px;box-shadow:0 5px 18px #9a5d1425}
+.top{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:white;display:grid;place-items:center;font-size:30px;box-shadow:0 3px 8px #8c500522}
+h1{font-size:23px;margin:0}header p{margin:5px 0 0;font-size:12px;color:#263d58}
+main{max-width:760px;margin:auto;padding:12px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #17283a10}
+.tabs button{background:none;color:#526173;padding:7px 3px;font-size:11px;flex:1;border-radius:9px}.tabs button.active{color:#c36d00;background:#fff1d9;font-weight:bold}
+button{border:0;border-radius:11px;padding:11px 13px;background:var(--navy);color:white;font:inherit;font-size:13px;cursor:pointer}
+button.orange{background:var(--orange);color:#1c2c3f}button.light{background:#fff0d7;color:#754500}button.red{background:#a93434}button.green{background:var(--green)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:11px 0;box-shadow:0 3px 12px #5b3c1510}
+h2{font-size:16px;color:var(--navy);margin:0 0 12px}h3{font-size:14px;margin:0 0 9px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#fff5e5;border:1px solid #f3dfbd;border-radius:13px;padding:12px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:var(--navy);font-size:18px;margin-top:7px;overflow-wrap:anywhere}.stat.profit b{color:var(--green)}
+label{display:block;font-size:12px;margin:9px 0 5px;color:#405064}
+input,select,textarea{width:100%;border:1px solid #d9dfe5;border-radius:9px;padding:11px;font:inherit;font-size:13px;background:white;color:var(--ink)}
+textarea{min-height:65px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1;min-width:120px}
+.muted{font-size:11px;color:var(--muted);line-height:1.8}.hidden{display:none!important}.item{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0}.item strong{color:var(--navy)}.item .meta{font-size:11px;color:var(--muted);margin-top:5px}
+.total{background:#f0f7f3;border:1px solid #d5e8dd;border-radius:12px;padding:12px;line-height:2}.total b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--navy)}
+.notice{background:#fff5df;border:1px solid #f0d7a9;padding:10px;border-radius:10px;font-size:11px;line-height:1.8}
+
+.error-chip{display:inline-block;background:#fff0d7;color:#754500;border-radius:20px;padding:4px 9px;font-size:11px;margin:2px}
+.error-card{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#fff}
+.error-card h3{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px}
+.error-detail{background:#fffaf2;border:1px solid #f0dfc5;border-radius:11px;padding:12px;margin-top:10px;line-height:1.9;font-size:12px}
+.error-detail ul{padding-right:18px;margin:5px 0}.error-detail li{margin:4px 0}
+.error-form{background:#f8fafc;border:1px dashed #cbd5df;border-radius:12px;padding:12px;margin-top:12px}
+
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.stat b{font-size:16px}}
+@media print{body{background:white;padding:0}header,.tabs,.no-print{display:none!important}main{padding:0}.card{box-shadow:none;border:0}.print-only{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">❄️</div><div><h1>برودت‌یار</h1><p>دستیار مدیریت تعمیرات لوازم برودتی</p></div></div>
+</header>
+<main>
+<section id="home">
+ <div class="card"><h2>داشبورد مالی</h2>
+  <label>ماه گزارش</label><input id="monthFilter" type="month">
+  <div class="grid" style="margin-top:10px">
+   <div class="stat"><small>فروش ثبت‌شده</small><b id="mRevenue">۰</b></div>
+   <div class="stat"><small>هزینه‌های ثبت‌شده</small><b id="mExpenses">۰</b></div>
+   <div class="stat profit"><small>سود تخمینی</small><b id="mProfit">۰</b></div>
+   <div class="stat"><small>مطالبات باز</small><b id="mDebt">۰</b></div>
+  </div>
+  <p class="muted">سود تخمینی = مبلغ کل خدمات ثبت‌شده − هزینه‌های مستقیم و جاری. برای گزارش دقیق، هزینه خرید قطعات و سایر مخارج را نیز ثبت کن.</p>
+ </div>
+ <div class="card"><h2>دسترسی سریع</h2><div class="grid">
+  <button class="orange" onclick="showTab('invoice')">＋ فاکتور جدید</button>
+  <button onclick="showTab('expense')">＋ ثبت هزینه</button>
+  <button class="light" onclick="showTab('history')">سوابق فاکتورها</button>
+  <button class="light" onclick="showTab('reports')">گزارش مالی</button>
+  <button class="orange" onclick="showTab('errors')">🔧 بانک ارورها</button>
+  <button class="light" onclick="showTab('compressors')">🧊 بانک کمپرسورها</button>
+  <button class="orange" onclick="showTab('refrigerants')">🌡️ گازها و محاسبات</button>
+ </div></div>
+ <div class="card"><h2>آخرین فاکتورها</h2><div id="recent"></div></div>
+</section>
+<section id="invoice" class="hidden">
+ <div class="card">
+  <h2>صدور فاکتور خدمات</h2>
+  <div class="grid"><div><label>شماره فاکتور</label><input id="invNo" readonly></div><div><label>تاریخ</label><input id="invDate" type="date"></div></div>
+  <label>نام مشتری</label><input id="cust" placeholder="نام و نام خانوادگی">
+  <div class="grid"><div><label>شماره موبایل</label><input id="phone" inputmode="tel" placeholder="09xxxxxxxxx"></div><div><label>نوع دستگاه</label><select id="device"><option>یخچال فریزر</option><option>ساید بای ساید</option><option>کولر گازی</option><option>فریزر صنعتی</option><option>سردخانه</option><option>آب‌سردکن</option><option>سایر</option></select></div></div>
+  <label>برند و مدل</label><input id="brand" placeholder="مثلاً ال جی، سامسونگ، دانفوس">
+  <label>شرح خرابی</label><textarea id="fault"></textarea>
+  <label>اقدامات انجام‌شده</label><textarea id="work"></textarea>
+  <h3 style="margin-top:14px">هزینه‌ها (تومان)</h3>
+  <div class="grid">
+   <div><label>اجرت تعمیر</label><input id="labor" class="calc" type="number" min="0" value="0"></div>
+   <div><label>قطعات مصرفی</label><input id="parts" class="calc" type="number" min="0" value="0"></div>
+   <div><label>شارژ گاز</label><input id="gas" class="calc" type="number" min="0" value="0"></div>
+   <div><label>ایاب و ذهاب دریافتی</label><input id="travel" class="calc" type="number" min="0" value="0"></div>
+   <div><label>مبلغ دریافت‌شده</label><input id="paid" class="calc" type="number" min="0" value="0"></div>
+  </div>
+  <div class="total" style="margin-top:12px">جمع فاکتور: <b id="invTotal">۰</b> تومان<br>مانده مشتری: <b id="invBalance">۰</b> تومان</div>
+  <label>شرایط ضمانت</label><select id="warranty"><option>بسته به نوع تعمیر</option><option>۷ روز</option><option>۳۰ روز</option><option>۹۰ روز</option><option>بدون ضمانت</option></select>
+  <label>توضیحات ضمانت / توضیحات تکمیلی</label><textarea id="invNotes"></textarea>
+  <div class="actions no-print">
+   <button class="orange" onclick="saveInvoice()">ذخیره فاکتور</button><button onclick="shareInvoice()">ارسال واتساپ</button><button class="light" onclick="printInvoice()">چاپ / PDF</button><button class="light" onclick="resetInvoice()">فاکتور تازه</button>
+  </div>
+  <p class="muted">برای PDF، گزینه چاپ را بزن و در پنجره چاپ گوشی «ذخیره به‌صورت PDF» را انتخاب کن.</p>
+ </div>
+</section>
+<section id="history" class="hidden"><div class="card"><h2>سوابق فاکتورها</h2><input id="searchInvoice" placeholder="جست‌وجو بر اساس نام یا شماره فاکتور" oninput="renderHistory()"><div id="invoiceList"></div></div></section>
+<section id="expense" class="hidden">
+ <div class="card"><h2>ثبت هزینه روزانه</h2>
+  <label>تاریخ</label><input id="expDate" type="date">
+  <label>عنوان هزینه</label><select id="expCategory"><option>خرید قطعات</option><option>خرید گاز مبرد</option><option>سوخت و رفت‌وآمد</option><option>ابزار و تجهیزات</option><option>تعمیرات و نگهداری</option><option>سایر هزینه‌ها</option></select>
+  <label>شرح هزینه</label><input id="expDesc" placeholder="مثلاً خرید کمپرسور یا فیلتر">
+  <label>مبلغ (تومان)</label><input id="expAmount" type="number" min="0" placeholder="مبلغ هزینه">
+  <div class="actions"><button class="orange" onclick="saveExpense()">ثبت هزینه</button></div>
+ </div>
+ <div class="card"><h2>هزینه‌های ثبت‌شده</h2><div id="expenseList"></div></div>
+</section>
+<section id="reports" class="hidden">
+ <div class="card"><h2>گزارش سود و زیان</h2><label>انتخاب ماه</label><input id="reportMonth" type="month">
+  <div class="grid">
+   <div class="stat"><small>مجموع فاکتورها</small><b id="rSales">۰</b></div>
+   <div class="stat"><small>مبالغ وصول‌شده</small><b id="rPaid">۰</b></div>
+   <div class="stat"><small>مطالبات</small><b id="rDebt">۰</b></div>
+   <div class="stat"><small>هزینه‌های ثبت‌شده</small><b id="rCost">۰</b></div>
+  </div>
+  <div class="total" style="margin-top:12px">سود/زیان تخمینی ماه: <b id="rProfit">۰</b> تومان</div>
+  <p class="muted">مبنای این گزارش: جمع مبلغ فاکتورهای همان ماه منهای هزینه‌هایی که در بخش هزینه روزانه ثبت کرده‌ای. هزینه قطعات را دوباره در هزینه‌ها ثبت نکن اگر قبلاً در فاکتور به‌عنوان هزینه/قطعه ثبت شده و می‌خواهی از دوباره‌شماری جلوگیری کنی. برای محاسبه سود واقعی، قیمت خرید قطعات را جدا از مبلغ فروش قطعات ثبت کن؛ در نسخه فعلی گزارش، این موضوع نیازمند ثبت دقیق هزینه خرید است.</p>
+ </div>
+</section>
+
+<section id="errors" class="hidden">
+ <div class="card">
+  <h2>🔧 بانک جامع ارورها</h2>
+  <p class="muted">جست‌وجوی کد خطا بر اساس دستگاه، برند و مدل. اطلاعات این بخش روی همین دستگاه ذخیره می‌شود و بدون اینترنت قابل استفاده است.</p>
+  <label>جست‌وجو</label><input id="errorSearch" placeholder="مثلاً E6، سامسونگ، مدل دستگاه..." oninput="renderErrors()">
+  <div class="grid">
+   <div><label>نوع دستگاه</label><select id="errorDeviceFilter" onchange="renderErrors()"><option value="">همه دستگاه‌ها</option><option>یخچال و فریزر</option><option>کولر گازی</option></select></div>
+   <div><label>برند</label><select id="errorBrandFilter" onchange="renderErrors()"><option value="">همه برندها</option></select></div>
+  </div>
+  <div class="row" style="margin-top:10px"><div class="stat"><small>تعداد ارورها</small><b id="errorCount">۰</b></div><div class="stat"><small>ارورهای شخصی</small><b id="customErrorCount">۰</b></div></div>
+  <div id="errorList"></div>
+ </div>
+ <div class="card">
+  <h2 id="errorFormTitle">＋ افزودن ارور شخصی</h2>
+  <div class="error-form">
+   <input id="errorEditId" type="hidden">
+   <div class="grid">
+    <div><label>نوع دستگاه</label><select id="newErrorDevice"><option>یخچال و فریزر</option><option>کولر گازی</option></select></div>
+    <div><label>برند</label><input id="newErrorBrand" placeholder="مثلاً ال‌جی"></div>
+    <div><label>کد خطا</label><input id="newErrorCode" placeholder="مثلاً E6"></div>
+    <div><label>مدل / سری دستگاه</label><input id="newErrorModel" placeholder="مدل یا همه مدل‌های مشخص‌شده"></div>
+   </div>
+   <label>معنی خطا</label><input id="newErrorMeaning" placeholder="شرح کوتاه خطا">
+   <label>علت‌های احتمالی</label><textarea id="newErrorCauses" placeholder="هر علت را در یک خط بنویس"></textarea>
+   <label>قطعات و بخش‌های مرتبط</label><textarea id="newErrorParts" placeholder="سنسور، فن، برد، سیم‌کشی و ..."></textarea>
+   <label>روش تست و عیب‌یابی مرحله‌به‌مرحله</label><textarea id="newErrorTests" placeholder="مراحل بررسی با مولتی‌متر و ابزار مناسب"></textarea>
+   <label>مقادیر فنی / مشخصات مرجع</label><textarea id="newErrorValues" placeholder="مقدار اهم، ولتاژ یا شرایط اندازه‌گیری؛ در صورت معلوم بودن"></textarea>
+   <label>روش رفع عیب و نکات ایمنی</label><textarea id="newErrorFix" placeholder="راهکار تعمیر و هشدارهای ایمنی"></textarea>
+   <label>منبع / یادداشت مدل</label><input id="newErrorSource" placeholder="دفترچه سرویس، شماره مدل یا تجربه تعمیر">
+   <div class="actions"><button class="orange" onclick="saveError()">ذخیره ارور</button><button class="light" onclick="resetErrorForm()">پاک کردن فرم</button></div>
+  </div>
+ </div>
+</section>
+<section id="compressors" class="hidden">
+ <div class="card">
+  <h2>🧊 بانک جامع کمپرسورها</h2>
+  <p class="muted">مرجع کمپرسورهای یخچال، فریزر و کولر گازی. مشخصات عددی فقط در صورت تطبیق دقیق کد کامل کمپرسور و دیتاشیت سازنده معتبر است؛ خانه‌های خالی به معنی نیاز به تکمیل از روی پلاک یا کاتالوگ است.</p>
+  <label>جست‌وجو</label><input id="compSearch" placeholder="برند، مدل، گاز، نوع یا کاربرد..." oninput="renderCompressors()">
+  <div class="grid">
+   <div><label>دسته دستگاه</label><select id="compDeviceFilter" onchange="renderCompressors()"><option value="">همه</option><option>یخچال و فریزر</option><option>کولر گازی</option></select></div>
+   <div><label>نوع کمپرسور</label><select id="compTypeFilter" onchange="renderCompressors()"><option value="">همه</option><option>پیستونی</option><option>روتاری</option><option>اسکرال</option><option>خطی</option><option>اینورتر</option></select></div>
+  </div>
+  <div class="row" style="margin-top:10px"><div class="stat"><small>تعداد رکوردها</small><b id="compCount">۰</b></div><div class="stat"><small>رکوردهای شخصی</small><b id="customCompCount">۰</b></div></div>
+  <div id="compressorList"></div>
+ </div>
+ <div class="card">
+  <h2 id="compFormTitle">＋ افزودن کمپرسور / تکمیل مشخصات</h2>
+  <div class="error-form">
+   <input id="compEditId" type="hidden">
+   <div class="grid">
+    <div><label>دسته دستگاه</label><select id="compDevice"><option>یخچال و فریزر</option><option>کولر گازی</option></select></div>
+    <div><label>برند سازنده</label><input id="compBrand" placeholder="مثلاً دانفوس، امبراکو، GMCC"></div>
+    <div><label>مدل کامل</label><input id="compModel" placeholder="کد کامل روی پلاک"></div>
+    <div><label>نوع کمپرسور</label><select id="compType"><option>پیستونی</option><option>روتاری</option><option>اسکرال</option><option>خطی</option><option>اینورتر</option></select></div>
+    <div><label>مبرد مجاز</label><input id="compRefrigerant" placeholder="طبق دیتاشیت؛ مثلاً R600a"></div>
+    <div><label>کاربرد / محدوده کاری</label><input id="compApplication" placeholder="LBP / MBP / HBP یا سرمایش و گرمایش"></div>
+    <div><label>ظرفیت / توان سرمایشی</label><input id="compCapacity" placeholder="عدد و واحد + شرایط آزمون"></div>
+    <div><label>جابجایی حجمی</label><input id="compDisplacement" placeholder="cm³/rev یا cm³"></div>
+    <div><label>ولتاژ و فرکانس</label><input id="compVoltage" placeholder="V / Hz / فاز"></div>
+    <div><label>روغن و مقدار</label><input id="compOil" placeholder="نوع روغن و حجم طبق سازنده"></div>
+    <div><label>جریان / توان ورودی</label><input id="compElectrical" placeholder="A / W طبق پلاک یا دیتاشیت"></div>
+    <div><label>خازن / درایو</label><input id="compStart" placeholder="خازن، رله، PTC یا درایو اینورتر"></div>
+   </div>
+   <label>ابعاد، اتصالات و لوله‌ها</label><textarea id="compConnections" placeholder="قطر مکش و دهش، محل لوله‌ها، ابعاد نصب"></textarea>
+   <label>نکات تست و عیب‌یابی</label><textarea id="compTests" placeholder="مقاومت سیم‌پیچ، تست عایقی، جریان کار، شرایط تست"></textarea>
+   <label>منبع اطلاعات / یادداشت</label><input id="compSource" placeholder="لینک یا شماره دیتاشیت، عکس پلاک، تجربه تعمیر">
+   <div class="actions"><button class="orange" onclick="saveCompressor()">ذخیره کمپرسور</button><button class="light" onclick="resetCompressorForm()">پاک کردن فرم</button></div>
+  </div>
+ </div>
+</section>
+<section id="refrigerants" class="hidden">
+ <div class="card">
+  <h2>🌡️ جدول گازهای مبرد</h2>
+  <p class="muted">راهنمای شناسایی و مقایسه کلی مبردهای پرکاربرد. این جدول جایگزین دیتاشیت، برچسب دستگاه، استاندارد ایمنی و جدول فشار-دما (PT Chart) سازنده نیست.</p>
+  <label>جست‌وجوی مبرد</label><input id="refSearch" placeholder="مثلاً R410A، پروپان، روغن..." oninput="renderRefrigerants()">
+  <div id="refrigerantList"></div>
+ </div>
+ <div class="card">
+  <h2>📈 جدول فشار–دمای اشباع (P-T)</h2>
+  <p class="muted">فشار را وارد کن تا دمای اشباع تخمین‌زده شود، یا دما را وارد کن تا فشار اشباع به دست آید. فشار ورودی به‌صورت Gauge یا Absolute قابل انتخاب است. برای مخلوط‌های دارای لغزش، منحنی Dew و Bubble جداست.</p>
+  <label>انتخاب مبرد</label><select id="ptGas"><option>R22</option><option>R32</option><option>R134a</option><option>R404A</option><option>R407C</option><option>R410A</option><option>R507A</option><option>R290</option><option>R600a</option><option>R717</option><option>R744</option></select>
+  <div class="grid"><div><label>نوع منحنی</label><select id="ptCurve"><option value="dew">بخار / Dew</option><option value="bubble">مایع / Bubble</option></select></div><div><label>واحد فشار</label><select id="ptUnit"><option value="bar">bar</option><option value="psi">psi</option><option value="kPa">kPa</option><option value="MPa">MPa</option></select></div></div>
+  <label>مقیاس فشار</label><select id="ptBasis"><option value="gauge">گیج (Gauge)</option><option value="absolute">مطلق (Absolute)</option></select>
+  <div class="grid"><div><label>فشار ورودی</label><input id="ptPressure" type="number" step="0.01" placeholder="مثلاً 4.2"></div><div><label>دمای ورودی °C (برای حالت دما به فشار)</label><input id="ptTemp" type="number" step="0.1" placeholder="مثلاً -10"></div></div>
+  <div class="actions"><button class="orange" onclick="ptPressureToTemp()">فشار ← دمای اشباع</button><button class="light" onclick="ptTempToPressure()">دما ← فشار اشباع</button></div>
+  <div class="total" style="margin-top:10px" id="ptResult">نتیجه اینجا نمایش داده می‌شود.</div>
+  <p class="muted">محدوده جدول محدود است و بین نقاط داده‌ی منبع درون‌یابی خطی انجام می‌شود؛ بیرون از محدوده عددسازی نمی‌شود. برای R744 بالاتر از محدوده زیر نقطه بحرانی، این جدول کاربرد ندارد.</p>
+ </div>
+ <div class="card">
+  <h2>محاسبه سوپرهیت (Superheat)</h2>
+  <p class="muted">سوپرهیت = دمای لوله مکش − دمای اشباع تبخیر. دمای اشباع را از فشار مکش و جدول PT همان مبرد به دست بیاور؛ در مبردهای دارای لغزش دمایی، برای سوپرهیت از نقطه Dew استفاده کن.</p>
+  <label>مبرد</label><select id="shGas"><option>R22</option><option>R134a</option><option>R404A</option><option>R407C</option><option>R410A</option><option>R32</option><option>R290</option><option>R600a</option><option>R507A</option><option>R717</option><option>R744</option></select>
+  <div class="grid"><div><label>فشار مکش</label><input id="shPressure" type="number" step="0.01" placeholder="فشار گیج"></div><div><label>واحد فشار</label><select id="shUnit"><option value="bar">bar</option><option value="psi">psi</option><option value="kPa">kPa</option><option value="MPa">MPa</option></select></div></div>
+  <label>مقیاس فشار</label><select id="shBasis"><option value="gauge">گیج (Gauge)</option><option value="absolute">مطلق (Absolute)</option></select>
+  <div class="actions"><button class="light" onclick="fillSaturationFromPressure('sh')">تبدیل فشار به دمای اشباع (Dew)</button></div>
+  <div class="grid"><div><label>دمای اشباع تبخیر (°C)</label><input id="shSat" type="number" step="0.1" placeholder="از جدول PT / Dew"></div><div><label>دمای واقعی لوله مکش (°C)</label><input id="shPipe" type="number" step="0.1" placeholder="با گیره دماسنج"></div></div>
+  <div class="total" style="margin-top:10px">سوپرهیت محاسبه‌شده: <b id="shResult">—</b> °C</div>
+  <div class="actions"><button class="orange" onclick="calcSH()">محاسبه سوپرهیت</button><button class="light" onclick="clearSH()">پاک کردن</button></div>
+ </div>
+ <div class="card">
+  <h2>محاسبه سابکول (Subcooling)</h2>
+  <p class="muted">سابکول = دمای اشباع تقطیر − دمای واقعی لوله مایع. برای مبردهای دارای لغزش دمایی، برای سابکول از نقطه Bubble استفاده کن.</p>
+  <label>مبرد</label><select id="scGas"><option>R22</option><option>R134a</option><option>R404A</option><option>R407C</option><option>R410A</option><option>R32</option><option>R290</option><option>R600a</option><option>R507A</option><option>R717</option><option>R744</option></select>
+  <div class="grid"><div><label>فشار دهش / مایع</label><input id="scPressure" type="number" step="0.01" placeholder="فشار گیج"></div><div><label>واحد فشار</label><select id="scUnit"><option value="bar">bar</option><option value="psi">psi</option><option value="kPa">kPa</option><option value="MPa">MPa</option></select></div></div>
+  <label>مقیاس فشار</label><select id="scBasis"><option value="gauge">گیج (Gauge)</option><option value="absolute">مطلق (Absolute)</option></select>
+  <div class="actions"><button class="light" onclick="fillSaturationFromPressure('sc')">تبدیل فشار به دمای اشباع (Bubble)</button></div>
+  <div class="grid"><div><label>دمای اشباع تقطیر (°C)</label><input id="scSat" type="number" step="0.1" placeholder="از جدول PT / Bubble"></div><div><label>دمای واقعی لوله مایع (°C)</label><input id="scPipe" type="number" step="0.1" placeholder="با گیره دماسنج"></div></div>
+  <div class="total" style="margin-top:10px">سابکول محاسبه‌شده: <b id="scResult">—</b> °C</div>
+  <div class="actions"><button class="orange" onclick="calcSC()">محاسبه سابکول</button><button class="light" onclick="clearSC()">پاک کردن</button></div>
+ </div>
+ <div class="notice">نکته ایمنی و دقت: فشار باید از پورت صحیح و با ابزار سالم خوانده شود. در سوپرهیت از Dew و در سابکول از Bubble استفاده کن؛ به‌ویژه برای R407C. داده فشار–دما در این نسخه برای R134a، R404A، R407C، R410A، R507A، R290، R600a، R717 و R744 موجود است؛ برای R22 و R32 هنوز منحنی تأییدشده در برنامه قرار نگرفته است. این جدول یک مرجع سریعِ محدود با درون‌یابی است، نه جایگزین نرم‌افزار/جدول رسمی سازنده یا REFPROP. برای شارژ، انتخاب شیر انبساط و تشخیص قطعی فقط به این خروجی تکیه نکن.</div>
+</section>
+<section id="settings" class="hidden">
+ <div class="card"><h2>تنظیمات و پشتیبان‌گیری</h2>
+  <label>نام کسب‌وکار</label><input id="bizName" value="تعمیرات لوازم برودتی">
+  <label>شماره تماس</label><input id="bizPhone" value="09163507047">
+  <div class="actions"><button class="orange" onclick="saveSettings()">ذخیره مشخصات</button><button class="light" onclick="backup()">دریافت نسخه پشتیبان</button><button class="light" onclick="document.getElementById('restoreFile').click()">بازیابی پشتیبان</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restore(event)"></div>
+  <p class="notice">انتقال اطلاعات بین گوشی و کامپیوتر: در دستگاه مبدأ «دریافت نسخه پشتیبان» را بزن و فایل JSON را با کابل، ایمیل یا فضای ابری به دستگاه مقصد منتقل کن؛ سپس در دستگاه مقصد «بازیابی پشتیبان» را انتخاب کن. این روش انتقال دستی است و همگام‌سازی خودکار ابری هنوز فعال نیست. با پاک‌کردن داده‌های مرورگر ممکن است اطلاعات حذف شود؛ مرتب بکاپ بگیر.</p>
+ </div>
+</section>
+</main>
+<nav class="tabs no-print">
+ <button class="active" data-tab="home" onclick="showTab('home')">🏠<br>خانه</button>
+ <button data-tab="invoice" onclick="showTab('invoice')">🧾<br>فاکتور</button>
+ <button data-tab="history" onclick="showTab('history')">📚<br>سوابق</button>
+ <button data-tab="expense" onclick="showTab('expense')">💸<br>هزینه</button>
+ <button data-tab="errors" onclick="showTab('errors')">🔧<br>ارورها</button>
+ <button data-tab="compressors" onclick="showTab('compressors')">🧊<br>کمپرسورها</button>
+ <button data-tab="refrigerants" onclick="showTab('refrigerants')">🌡️<br>گازها</button>
+ <button data-tab="settings" onclick="showTab('settings')">⚙️<br>تنظیمات</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id), fa=n=>(Math.round(n)||0).toLocaleString('fa-IR');
+const today=()=>new Date().toISOString().slice(0,10), monthNow=()=>today().slice(0,7);
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('by_'+k)||JSON.stringify(d))}catch(e){return d}};
+const set=(k,v)=>localStorage.setItem('by_'+k,JSON.stringify(v));
+let currentInvoice=null;
+function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='home')dashboard();if(id==='history')renderHistory();if(id==='expense')renderExpenses();if(id==='reports')report();if(id==='errors')renderErrors();if(id==='compressors')renderCompressors();if(id==='refrigerants')renderRefrigerants()}
+function total(){return ['labor','parts','gas','travel'].reduce((s,k)=>s+Math.max(0,Number($(k).value)||0),0)}
+function updateCalc(){let t=total(),p=Math.max(0,Number($('paid').value)||0);$('invTotal').textContent=fa(t);$('invBalance').textContent=fa(Math.max(0,t-p))}
+document.querySelectorAll('.calc').forEach(x=>x.addEventListener('input',updateCalc));
+function nextNo(){let n=Number(localStorage.getItem('by_seq')||0)+1;return 'BY-'+String(n).padStart(5,'0')}
+function resetInvoice(){['cust','phone','brand','fault','work','invNotes'].forEach(k=>$(k).value='');['labor','parts','gas','travel','paid'].forEach(k=>$(k).value=0);$('invNo').value=nextNo();$('invDate').value=today();$('device').selectedIndex=0;$('warranty').selectedIndex=0;currentInvoice=null;updateCalc()}
+function invoiceData(){let t=total(),paid=Math.max(0,Number($('paid').value)||0);return {no:$('invNo').value,date:$('invDate').value,customer:$('cust').value,phone:$('phone').value,device:$('device').value,brand:$('brand').value,fault:$('fault').value,work:$('work').value,labor:+$('labor').value||0,parts:+$('parts').value||0,gas:+$('gas').value||0,travel:+$('travel').value||0,paid,warranty:$('warranty').value,notes:$('invNotes').value,total:t,balance:Math.max(0,t-paid)}}
+function saveInvoice(){let o=invoiceData();if(!o.customer.trim()){alert('نام مشتری را وارد کن.');return}let a=get('invoices');let i=a.findIndex(x=>x.no===o.no);if(i<0){a.unshift(o);localStorage.setItem('by_seq',String(Number(localStorage.getItem('by_seq')||0)+1))}else a[i]=o;set('invoices',a);currentInvoice=o;alert('فاکتور ذخیره شد.');dashboard()}
+function loadInvoice(no){let o=get('invoices').find(x=>x.no===no);if(!o)return;currentInvoice=o;$('invNo').value=o.no;$('invDate').value=o.date; $('cust').value=o.customer;$('phone').value=o.phone;$('device').value=o.device;$('brand').value=o.brand;$('fault').value=o.fault;$('work').value=o.work;['labor','parts','gas','travel','paid'].forEach(k=>$(k).value=o[k]||0);$('warranty').value=o.warranty;$('invNotes').value=o.notes;updateCalc();showTab('invoice')}
+function renderHistory(){let q=($('searchInvoice').value||'').toLowerCase(),a=get('invoices').filter(x=>(x.customer+' '+x.no).toLowerCase().includes(q));$('invoiceList').innerHTML=a.length?'':'<p class="muted">فاکتوری ثبت نشده است.</p>';a.forEach(o=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<strong>${o.no} — ${escapeHtml(o.customer)}</strong><div class="meta">${o.date} | ${o.device} | ${fa(o.total)} تومان | مانده ${fa(o.balance)}</div>`;let b=document.createElement('button');b.textContent='مشاهده / ویرایش';b.onclick=()=>loadInvoice(o.no);d.appendChild(b);$('invoiceList').appendChild(d)})}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveExpense(){let amount=Math.max(0,Number($('expAmount').value)||0);if(!amount){alert('مبلغ هزینه را وارد کن.');return}let a=get('expenses');a.unshift({id:Date.now(),date:$('expDate').value||today(),category:$('expCategory').value,desc:$('expDesc').value,amount});set('expenses',a);$('expAmount').value='';$('expDesc').value='';renderExpenses();dashboard();alert('هزینه ثبت شد.')}
+function renderExpenses(){let a=get('expenses');$('expenseList').innerHTML=a.length?'':'<p class="muted">هزینه‌ای ثبت نشده است.</p>';a.forEach(o=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<strong>${escapeHtml(o.category)} — ${fa(o.amount)} تومان</strong><div class="meta">${o.date} | ${escapeHtml(o.desc)}</div>`;let b=document.createElement('button');b.className='red';b.textContent='حذف';b.onclick=()=>{set('expenses',get('expenses').filter(x=>x.id!==o.id));renderExpenses();dashboard()};d.appendChild(b);$('expenseList').appendChild(d)})}
+function monthStats(m){let inv=get('invoices').filter(x=>(x.date||'').slice(0,7)===m),ex=get('expenses').filter(x=>(x.date||'').slice(0,7)===m);let sales=inv.reduce((s,x)=>s+x.total,0),paid=inv.reduce((s,x)=>s+x.paid,0),debt=inv.reduce((s,x)=>s+x.balance,0),cost=ex.reduce((s,x)=>s+x.amount,0);return {sales,paid,debt,cost,profit:sales-cost,inv,ex}}
+function dashboard(){let m=$('monthFilter').value||monthNow();$('monthFilter').value=m;let s=monthStats(m);$('mRevenue').textContent=fa(s.sales)+' تومان';$('mExpenses').textContent=fa(s.cost)+' تومان';$('mProfit').textContent=fa(s.profit)+' تومان';$('mDebt').textContent=fa(s.debt)+' تومان';let a=get('invoices').slice(0,4);$('recent').innerHTML=a.length?'':'<p class="muted">هنوز فاکتوری ثبت نشده است.</p>';a.forEach(o=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<strong>${escapeHtml(o.customer)} — ${fa(o.total)} تومان</strong><div class="meta">${o.no} | ${o.date}</div>`;$('recent').appendChild(d)})}
+function report(){let s=monthStats($('reportMonth').value||monthNow());$('reportMonth').value=$('monthFilter').value=$('reportMonth').value||monthNow();$('rSales').textContent=fa(s.sales);$('rPaid').textContent=fa(s.paid);$('rDebt').textContent=fa(s.debt);$('rCost').textContent=fa(s.cost);$('rProfit').textContent=fa(s.profit);dashboard()}
+function invoiceText(o){let biz=$('bizName').value||'تعمیرات لوازم برودتی',ph=$('bizPhone').value||'09163507047';return `🧾 فاکتور ${biz}\nشماره: ${o.no}\nتاریخ: ${o.date}\nمشتری: ${o.customer}\nدستگاه: ${o.device} ${o.brand}\nشرح خرابی: ${o.fault}\nاقدامات: ${o.work}\nاجرت: ${fa(o.labor)} تومان\nقطعات: ${fa(o.parts)} تومان\nشارژ گاز: ${fa(o.gas)} تومان\nایاب و ذهاب: ${fa(o.travel)} تومان\nجمع کل: ${fa(o.total)} تومان\nپرداختی: ${fa(o.paid)} تومان\nمانده: ${fa(o.balance)} تومان\nضمانت: ${o.warranty}\nتوضیحات: ${o.notes}\nتماس: ${ph}\nبا تشکر از اعتماد شما` }
+function shareInvoice(){let o=invoiceData();if(!o.customer||!o.phone){alert('نام و شماره مشتری را وارد کن.');return}if(!get('invoices').some(x=>x.no===o.no))saveInvoice();let n=o.phone.replace(/\D/g,'');if(n.startsWith('0'))n='98'+n.slice(1);location.href='https://wa.me/'+n+'?text='+encodeURIComponent(invoiceText(o))}
+function printInvoice(){let o=invoiceData();if(!o.customer){alert('ابتدا نام مشتری را وارد کن.');return}let w=window.open('','_blank');if(!w){window.print();return}w.document.write(`<html lang="fa" dir="rtl"><meta charset="utf-8"><title>فاکتور ${o.no}</title><style>body{font-family:Tahoma,Arial;padding:25px;color:#17283a}h1{color:#12365a}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{border:1px solid #bbb;padding:9px;text-align:right}.head{border-bottom:4px solid #f28c00;padding-bottom:12px}.sum{background:#fff3df;padding:12px}small{color:#555}</style><div class="head"><h1>${$('bizName').value||'تعمیرات لوازم برودتی'}</h1><b>فاکتور خدمات تعمیرات برودتی</b><p>تلفن: ${$('bizPhone').value}</p><p>شماره: ${o.no} | تاریخ: ${o.date}</p></div><p>مشتری: ${escapeHtml(o.customer)} | تلفن: ${escapeHtml(o.phone)}</p><p>دستگاه: ${escapeHtml(o.device)} ${escapeHtml(o.brand)}</p><p>شرح خرابی: ${escapeHtml(o.fault)}</p><p>اقدامات انجام‌شده: ${escapeHtml(o.work)}</p><table><tr><th>شرح</th><th>مبلغ (تومان)</th></tr>${[['اجرت تعمیر',o.labor],['قطعات مصرفی',o.parts],['شارژ گاز',o.gas],['ایاب و ذهاب',o.travel]].map(x=>`<tr><td>${x[0]}</td><td>${fa(x[1])}</td></tr>`).join('')}</table><div class="sum">جمع کل: ${fa(o.total)} تومان<br>پرداختی: ${fa(o.paid)} تومان<br>مانده: ${fa(o.balance)} تومان</div><p>ضمانت: ${escapeHtml(o.warranty)}</p><p>توضیحات: ${escapeHtml(o.notes)}</p><br><p>امضای تعمیرکار: .....................　 امضای مشتری: .....................</p><center>با تشکر از اعتماد شما</center><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()}
+function saveSettings(){localStorage.setItem('by_bizName',$('bizName').value);localStorage.setItem('by_bizPhone',$('bizPhone').value);alert('مشخصات ذخیره شد.')}
+function backup(){let data={invoices:get('invoices'),expenses:get('expenses'),errorBank:errorBank(),compressorBank:compressorBank(),seq:localStorage.getItem('by_seq'),bizName:$('bizName').value,bizPhone:$('bizPhone').value};let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='boroodatyar-backup.json';a.click();URL.revokeObjectURL(u)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);set('invoices',d.invoices||[]);set('expenses',d.expenses||[]);if(Array.isArray(d.errorBank))set('errorBank',d.errorBank);if(Array.isArray(d.compressorBank))set('compressorBank',d.compressorBank);localStorage.setItem('by_seq',d.seq||0);$('bizName').value=d.bizName||'تعمیرات لوازم برودتی';$('bizPhone').value=d.bizPhone||'09163507047';alert('بازیابی انجام شد.');dashboard();renderHistory();renderExpenses()}catch(_){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+
+const defaultErrorBank=[
+{id:'seed-sam-5e',device:'یخچال و فریزر',brand:'سامسونگ',code:'5E / SE',model:'بسته به سری و مدل',meaning:'خطای مرتبط با مدار سنجش دیفراست در بسیاری از مدل‌ها؛ معنی دقیق باید با دفترچه همان مدل تطبیق داده شود.',causes:['قطع یا خرابی سنسور دیفراست','شل‌شدن سوکت یا قطعی سیم‌کشی','ایراد در برد کنترل'],parts:['سنسور دیفراست','دسته‌سیم و کانکتورها','برد اصلی'],tests:['برق دستگاه را قطع کن و سوکت سنسور را از نظر سولفاته‌شدن و قطعی بررسی کن.','مقاومت سنسور را در دمای معلوم اندازه بگیر و با جدول همان مدل مقایسه کن.','پیوستگی سیم‌ها تا برد را در حالت بی‌برق بررسی کن.','اگر سنسور و سیم‌کشی سالم‌اند، ورودی برد بررسی شود.'],values:'مقدار اهم ثابت و عمومی ندارد؛ سنسورهای NTC با دما تغییر مقاومت می‌دهند. جدول سرویس مدل ملاک است.',fix:'سوکت یا سیم معیوب را تعمیر کن؛ سنسور فقط پس از تطبیق با جدول مدل تعویض شود. از اتصال کوتاه‌کردن ورودی سنسور خودداری کن.',source:'کد در برخی سری‌های سامسونگ به‌صورت 5E یا SE نمایش داده می‌شود؛ تطبیق مدل الزامی است.',custom:false},
+{id:'seed-sam-22e',device:'یخچال و فریزر',brand:'سامسونگ',code:'22E / 22C',model:'بسته به سری و مدل',meaning:'خطای فن اواپراتور یا گردش هوای بخش یخچال در برخی سری‌ها.',causes:['گیرکردن پروانه به یخ','خرابی موتور فن','قطع سیم یا سوکت فن','فرمان ندادن برد'],parts:['فن اواپراتور','سیم‌کشی و سوکت','برد کنترل'],tests:['پس از قطع برق، پوشش اواپراتور را بازدید و وجود یخ یا مانع مکانیکی را بررسی کن.','پروانه را از نظر آزادی چرخش بررسی کن.','سوکت و سیم‌کشی را بررسی کن.','ولتاژ تغذیه فن فقط طبق نقشه همان مدل و با رعایت ایمنی اندازه‌گیری شود.'],values:'نوع تغذیه فن ممکن است DC یا AC و وابسته به مدل باشد؛ ولتاژ را حدس نزن.',fix:'ابتدا علت یخ‌زدگی و مسیر دیفراست را بررسی کن؛ فن یا برد فقط پس از تست تعویض شود.',source:'کد و بخش دقیق در سری‌های مختلف تفاوت دارد؛ دفترچه سرویس مدل ملاک است.',custom:false},
+{id:'seed-lg-ff',device:'یخچال و فریزر',brand:'ال‌جی',code:'FF',model:'بسته به مدل و سری',meaning:'خطای فن فریزر در بسیاری از مدل‌های ال‌جی.',causes:['یخ‌زدگی اطراف فن','خرابی موتور فن','قطعی سیم‌کشی یا سوکت','ایراد مدار فرمان برد'],parts:['فن فریزر','سیم‌کشی','برد اصلی'],tests:['برق را قطع کن و پروانه و محفظه فن را از نظر یخ یا جسم خارجی بررسی کن.','مقاومت سیم‌پیچ یا مشخصات موتور را فقط مطابق نوع فن بررسی کن.','سوکت و دسته‌سیم را از نظر قطعی و اتصال ضعیف بررسی کن.','در مدل‌های دارای فن DC، قطبیت و ولتاژ را از نقشه همان مدل استخراج کن.'],values:'مقدار اهم یا ولتاژ عمومی نیست؛ فن‌های AC و DC و مدل‌های مختلف مشخصات متفاوت دارند.',fix:'اگر فن به علت یخ مسدود شده، علت تشکیل یخ نیز بررسی شود؛ فن معیوب با قطعه هم‌مشخصات تعویض شود.',source:'تطبیق کد با شماره مدل کامل دستگاه ضروری است.',custom:false},
+{id:'seed-lg-rf',device:'یخچال و فریزر',brand:'ال‌جی',code:'rF',model:'بسته به مدل و سری',meaning:'خطای فن محفظه یخچال در بسیاری از مدل‌های ال‌جی.',causes:['گیر مکانیکی یا یخ‌زدگی فن','خرابی موتور فن','مشکل سوکت یا سیم‌کشی','اختلال فرمان برد'],parts:['فن اواپراتور یخچال','سوکت و سیم‌کشی','برد'],tests:['فن و کانال هوا را از نظر یخ‌زدگی بررسی کن.','آزادی چرخش پروانه را بررسی کن.','سوکت و سیم‌ها را در حالت بی‌برق تست کن.','نوع و ولتاژ فن را از نقشه مدل مشخص کن؛ سپس تغذیه و فرمان بررسی شود.'],values:'وابسته به شماره مدل و نوع موتور فن.',fix:'رفع عامل یخ‌زدگی، تعمیر اتصالات یا تعویض فن با مشخصات صحیح.',source:'در بعضی نمایشگرها حروف کوچک و بزرگ ممکن است مشابه دیده شوند.',custom:false},
+{id:'seed-lg-dh',device:'یخچال و فریزر',brand:'ال‌جی',code:'dH',model:'بسته به مدل و سری',meaning:'خطای سیستم دیفراست / یخ‌زدایی در بسیاری از مدل‌ها.',causes:['خرابی هیتر دیفراست','خرابی سنسور یا فیوز حرارتی','قطعی سیم‌کشی','ایراد برد یا رله فرمان'],parts:['هیتر دیفراست','سنسور دیفراست','فیوز حرارتی','برد کنترل'],tests:['برق دستگاه را قطع کن؛ مقاومت هیتر را با اهم‌متر اندازه بگیر.','پیوستگی فیوز حرارتی را در دمای محیط و مطابق مشخصات آن بررسی کن.','مقاومت سنسور را در دمای معلوم با جدول همان مدل مقایسه کن.','سیم‌کشی و سوکت‌ها را تا برد بررسی کن.'],values:'مقاومت هیتر و منحنی NTC کاملاً وابسته به مدل است؛ از عدد عمومی استفاده نکن.',fix:'قطعه معیوب را با مشخصات اصلی تعویض و علت یخ‌زدگی بیش از حد را نیز بررسی کن.',source:'معنی دقیق کد با مدل کامل دستگاه کنترل شود.',custom:false},
+{id:'seed-lg-if',device:'یخچال و فریزر',brand:'ال‌جی',code:'IF / 1F',model:'بسته به مدل و سری',meaning:'خطای فن یا سیستم گردش هوای یخ‌ساز در برخی مدل‌ها.',causes:['گیرکردن فن یخ‌ساز','یخ‌زدگی مسیر هوا','خرابی موتور فن یا سیم‌کشی','ایراد مدار کنترل'],parts:['فن محفظه یخ‌ساز','کانال هوا','سیم‌کشی و برد'],tests:['محفظه یخ‌ساز و مسیر هوا را از نظر یخ‌زدگی بررسی کن.','پروانه و سوکت فن را بررسی کن.','نوع موتور و مشخصات تغذیه را از نقشه مدل استخراج کن.','سیم‌کشی تا برد را بررسی کن.'],values:'به مدل و نوع فن بستگی دارد.',fix:'مانع یا یخ‌زدگی رفع شود؛ فن و برد تنها پس از تست تعویض شوند.',source:'نمایشگر ممکن است I و 1 را مشابه نشان دهد؛ عکس کد و مدل کامل ثبت شود.',custom:false},
+{id:'seed-ac-daikin-u4',device:'کولر گازی',brand:'دایکین',code:'U4',model:'بسته به سری و مدل',meaning:'خطای ارتباط بین یونیت داخلی و خارجی در بسیاری از سری‌ها.',causes:['قطع یا جابه‌جایی سیم ارتباطی','شل‌شدن ترمینال‌ها','اختلال تغذیه یکی از یونیت‌ها','خرابی برد داخلی یا خارجی'],parts:['ترمینال و کابل ارتباطی','برد یونیت داخلی','برد یونیت خارجی'],tests:['برق را قطع کن و ترتیب سیم‌ها و سفتی ترمینال‌ها را طبق نقشه بررسی کن.','کابل را از نظر قطعی، اتصال کوتاه و آسیب عایق بررسی کن.','ولتاژهای تغذیه هر دو برد را مطابق دفترچه سرویس اندازه بگیر.','سیگنال ارتباطی فقط با ابزار و روش توصیه‌شده سازنده بررسی شود.'],values:'ولتاژ و شکل موج ارتباطی بین سری‌ها متفاوت است؛ به ترمینال‌ها ولتاژ فرضی اعمال نکن.',fix:'اصلاح سیم‌بندی و اتصالات؛ در صورت سالم بودن کابل و تغذیه، بردها طبق دستورالعمل سازنده بررسی شوند.',source:'کد U4 در بسیاری از مدل‌های دایکین به ارتباط مربوط است؛ شماره مدل ملاک نهایی است.',custom:false},
+{id:'seed-ac-mitsu-e6',device:'کولر گازی',brand:'میتسوبیشی',code:'E6',model:'بسته به سری و مدل',meaning:'در بسیاری از مدل‌ها خطای ارتباط بین برد داخلی و خارجی.',causes:['قطعی یا اشتباه بودن سیم ارتباطی','اختلال تغذیه یونیت‌ها','نویز یا اتصال ضعیف','خرابی برد'],parts:['کابل ارتباطی','ترمینال‌ها','برد داخلی و خارجی'],tests:['شماره مدل هر دو یونیت و نقشه سیم‌بندی را بررسی کن.','در حالت بی‌برق، پیوستگی و عدم اتصال کوتاه کابل را تست کن.','تغذیه ورودی بردها را طبق دفترچه بررسی کن.','از جابه‌جایی سیم‌ها یا تست با اتصال مستقیم خودداری کن.'],values:'مقادیر ارتباط و تغذیه وابسته به مدل است.',fix:'رفع ایراد سیم‌بندی یا تغذیه؛ سپس بررسی برد طبق راهنمای همان سری.',source:'کد E6 در برندها و سری‌های مختلف معنی یکسان ندارد.',custom:false},
+{id:'seed-ac-gree-e6',device:'کولر گازی',brand:'گری',code:'E6',model:'بسته به سری و مدل',meaning:'در بسیاری از مدل‌های گری خطای ارتباط داخلی و خارجی.',causes:['قطعی یا اشتباه سیم ارتباطی','ترمینال شل یا سوخته','اختلال تغذیه','خرابی برد داخلی یا خارجی'],parts:['کابل ارتباطی','ترمینال‌ها','بردها'],tests:['نقشه روی درپوش یا دفترچه همان مدل را مبنا قرار بده.','برق را قطع کن و اتصالات و ترتیب ترمینال‌ها را بررسی کن.','کابل را از نظر قطعی و اتصال کوتاه تست کن.','ولتاژ تغذیه و ارتباط را فقط طبق روش سازنده اندازه بگیر.'],values:'عدد ولتاژ عمومی برای همه سری‌ها وجود ندارد.',fix:'رفع سیم‌بندی و اتصالات؛ در صورت تداوم، بررسی تخصصی بردها.',source:'در مدل‌های مختلف گری ممکن است کدها تفاوت داشته باشند.',custom:false}
+];
+function errorBank(){let a=get('errorBank',null);if(!a){set('errorBank',defaultErrorBank);return defaultErrorBank}return a}
+function renderErrors(){let all=errorBank(),q=($('errorSearch')?.value||'').trim().toLowerCase(),dev=$('errorDeviceFilter')?.value||'',brand=$('errorBrandFilter')?.value||'';let brands=[...new Set(all.map(x=>x.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));let sel=$('errorBrandFilter'),old=sel.value;sel.innerHTML='<option value="">همه برندها</option>'+brands.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');if(brands.includes(old))sel.value=old;let list=all.filter(x=>(!dev||x.device===dev)&&(!brand||x.brand===brand)&&(!q||[x.code,x.brand,x.model,x.meaning,x.device].join(' ').toLowerCase().includes(q)));$('errorCount').textContent=fa(list.length);$('customErrorCount').textContent=fa(all.filter(x=>x.custom).length);$('errorList').innerHTML=list.length?'':'<p class="muted">موردی پیدا نشد. می‌توانی ارور را به‌صورت شخصی اضافه کنی.</p>';list.forEach(x=>{let d=document.createElement('div');d.className='error-card';d.innerHTML=`<h3><span>${escapeHtml(x.brand)} — ${escapeHtml(x.code)}</span>${x.custom?'<span class="error-chip">شخصی</span>':''}</h3><div class="meta">${escapeHtml(x.device)} | ${escapeHtml(x.model||'مدل مشخص نشده')}</div><p style="font-size:12px;line-height:1.8">${escapeHtml(x.meaning)}</p><button class="light" onclick="showErrorDetail('${x.id}')">مشاهده عیب‌یابی</button> ${x.custom?`<button onclick="editError('${x.id}')">ویرایش</button> <button class="red" onclick="deleteError('${x.id}')">حذف</button>`:''}<div id="detail-${x.id}" class="error-detail hidden"></div>`;$('errorList').appendChild(d)})}
+function showErrorDetail(id){let x=errorBank().find(z=>z.id===id);if(!x)return;let el=$('detail-'+id);el.classList.toggle('hidden');el.innerHTML=`<b>علت‌های احتمالی</b><ul>${(x.causes||[]).map(v=>`<li>${escapeHtml(v)}</li>`).join('')}</ul><b>قطعات مرتبط</b><ul>${(x.parts||[]).map(v=>`<li>${escapeHtml(v)}</li>`).join('')}</ul><b>روش تست و عیب‌یابی</b><ol>${(x.tests||[]).map(v=>`<li>${escapeHtml(v)}</li>`).join('')}</ol><b>مقادیر فنی</b><p>${escapeHtml(x.values||'ثبت نشده')}</p><b>روش رفع عیب و ایمنی</b><p>${escapeHtml(x.fix||'ثبت نشده')}</p><b>منبع / یادداشت</b><p>${escapeHtml(x.source||'ثبت نشده')}</p><p class="notice">توجه: کد خطا ممکن است بین مدل‌ها متفاوت باشد. قبل از تعویض قطعه، شماره مدل کامل و دفترچه سرویس همان دستگاه را بررسی کن. اندازه‌گیری مدار برق‌دار فقط توسط فرد متخصص و با رعایت ایمنی انجام شود.</p>`}
+function resetErrorForm(){['errorEditId','newErrorBrand','newErrorCode','newErrorModel','newErrorMeaning','newErrorCauses','newErrorParts','newErrorTests','newErrorValues','newErrorFix','newErrorSource'].forEach(id=>$(id).value='');$('newErrorDevice').value='یخچال و فریزر';$('errorFormTitle').textContent='＋ افزودن ارور شخصی'}
+function saveError(){let id=$('errorEditId').value;let x={id:id||'custom-'+Date.now(),device:$('newErrorDevice').value,brand:$('newErrorBrand').value.trim(),code:$('newErrorCode').value.trim(),model:$('newErrorModel').value.trim(),meaning:$('newErrorMeaning').value.trim(),causes:$('newErrorCauses').value.split('\n').map(s=>s.trim()).filter(Boolean),parts:$('newErrorParts').value.split('\n').map(s=>s.trim()).filter(Boolean),tests:$('newErrorTests').value.split('\n').map(s=>s.trim()).filter(Boolean),values:$('newErrorValues').value.trim(),fix:$('newErrorFix').value.trim(),source:$('newErrorSource').value.trim(),custom:true};if(!x.brand||!x.code||!x.meaning){alert('برند، کد خطا و معنی خطا الزامی است.');return}let a=errorBank(),i=a.findIndex(z=>z.id===x.id);if(i>=0)a[i]=x;else a.unshift(x);set('errorBank',a);resetErrorForm();renderErrors();alert('ارور ذخیره شد و به‌صورت آفلاین در برودت‌یار باقی می‌ماند.')}
+function editError(id){let x=errorBank().find(z=>z.id===id);if(!x)return;$('errorEditId').value=x.id;$('newErrorDevice').value=x.device;$('newErrorBrand').value=x.brand;$('newErrorCode').value=x.code;$('newErrorModel').value=x.model||'';$('newErrorMeaning').value=x.meaning;$('newErrorCauses').value=(x.causes||[]).join('\n');$('newErrorParts').value=(x.parts||[]).join('\n');$('newErrorTests').value=(x.tests||[]).join('\n');$('newErrorValues').value=x.values||'';$('newErrorFix').value=x.fix||'';$('newErrorSource').value=x.source||'';$('errorFormTitle').textContent='ویرایش ارور شخصی';$('errors').scrollIntoView({behavior:'smooth'})}
+function deleteError(id){if(!confirm('این ارور شخصی حذف شود؟'))return;set('errorBank',errorBank().filter(x=>x.id!==id));renderErrors()}
+
+
+const defaultCompressorBank=[
+{id:'seed-danfoss-sc21f',device:'یخچال و فریزر',brand:'دانفوس',model:'SC21F',type:'پیستونی',refrigerant:'طبق نسخه دقیق پلاک و دیتاشیت؛ تطبیق مبرد الزامی',application:'کمپرسور هرمتیک؛ محدوده کاری از دیتاشیت تعیین شود',capacity:'ثبت نشده؛ وابسته به مبرد و شرایط آزمون',displacement:'ثبت از دیتاشیت',voltage:'از پلاک همان نمونه',oil:'نوع و مقدار از دیتاشیت همان نسخه',electrical:'از پلاک',start:'قطعات راه‌انداز مطابق نسخه و ولتاژ',connections:'ابعاد و محل لوله‌ها با نقشه سازنده تطبیق داده شود',tests:'مقاومت سیم‌پیچ‌ها، اتصال بدنه و جریان کار طبق روش سازنده؛ تست عایقی با جداکردن قطعات الکترونیکی',source:'رکورد پایه؛ برای اعداد دقیق شماره کامل پسوند و دیتاشیت لازم است',custom:false},
+{id:'seed-embraco-house',device:'یخچال و فریزر',brand:'امبراکو',model:'سری‌های خانگی (مدل دقیق لازم است)',type:'پیستونی',refrigerant:'وابسته به مدل؛ از روی پلاک',application:'LBP / MBP بر اساس مدل',capacity:'از دیتاشیت مدل دقیق',displacement:'از دیتاشیت',voltage:'از پلاک',oil:'از دیتاشیت',electrical:'از پلاک',start:'رله یا PTC و اورلود مطابق مدل',connections:'از نقشه ابعادی مدل',tests:'تست سیم‌پیچ، عایقی، جریان و شرایط کاری مطابق دیتاشیت',source:'خانواده محصول؛ مدل دقیق برای مشخصات عددی ضروری است',custom:false},
+{id:'seed-secops',device:'یخچال و فریزر',brand:'سکاپ (Secop)',model:'سری‌های خانگی (مدل دقیق لازم است)',type:'پیستونی',refrigerant:'وابسته به مدل و تأییدیه سازنده',application:'LBP / MBP طبق مدل',capacity:'از دیتاشیت',displacement:'از دیتاشیت',voltage:'از پلاک',oil:'از دیتاشیت',electrical:'از پلاک',start:'تجهیزات راه‌انداز مطابق نسخه',connections:'از دیتاشیت',tests:'مقاومت سیم‌پیچ، عایقی، جریان و عملکرد طبق دستورالعمل',source:'خانواده محصول؛ عدد عمومی برای تمام مدل‌ها معتبر نیست',custom:false},
+{id:'seed-gmcc-rotary',device:'کولر گازی',brand:'GMCC',model:'سری روتاری؛ مدل دقیق لازم است',type:'روتاری',refrigerant:'طبق پلاک و دیتاشیت مدل',application:'سرمایش / گرمایش؛ محدوده مجاز طبق سری',capacity:'از دیتاشیت در شرایط نامی مشخص',displacement:'از دیتاشیت',voltage:'از پلاک؛ تک‌فاز یا سه‌فاز بسته به مدل',oil:'نوع و مقدار طبق دیتاشیت',electrical:'جریان و توان از پلاک و شرایط آزمون',start:'مدل معمولی: قطعات راه‌انداز مطابق مدار؛ اینورتر: درایو سازگار',connections:'قطر مکش و دهش و ابعاد از نقشه مدل',tests:'بررسی مقاومت فازها/سیم‌پیچ، عایقی، جریان و فرمان درایو طبق سازنده',source:'مدل دقیق و پسوند برای اطلاعات قطعی لازم است',custom:false},
+{id:'seed-panasonic-rotary',device:'کولر گازی',brand:'پاناسونیک',model:'سری روتاری / اینورتر؛ مدل دقیق لازم است',type:'روتاری',refrigerant:'طبق پلاک',application:'طبق دیتاشیت',capacity:'از دیتاشیت',displacement:'از دیتاشیت',voltage:'از پلاک',oil:'از دیتاشیت',electrical:'از پلاک',start:'در مدل اینورتر، برد درایو سازگار الزامی است',connections:'از نقشه مدل',tests:'مقاومت سیم‌پیچ و تست عایقی طبق دستورالعمل؛ برای اینورتر، کمپرسور از برد جدا و طبق روش سازنده بررسی شود',source:'خانواده محصول؛ مشخصات مدل‌محور است',custom:false},
+{id:'seed-mitsu-scroll',device:'کولر گازی',brand:'میتسوبیشی',model:'سری اسکرال / روتاری؛ مدل دقیق لازم است',type:'اسکرال',refrigerant:'طبق پلاک و دیتاشیت',application:'سرمایش و/یا گرمایش طبق مدل',capacity:'از دیتاشیت',displacement:'از دیتاشیت',voltage:'از پلاک',oil:'از دیتاشیت',electrical:'از پلاک',start:'مدار راه‌انداز یا اینورتر مطابق مدل',connections:'از نقشه ابعادی',tests:'توالی فاز در سه‌فاز، مقاومت سیم‌پیچ، عایقی و جریان طبق دستورالعمل',source:'مدل و سری دقیق برای تأیید نوع کمپرسور لازم است',custom:false}
+];
+function compressorBank(){let a=get('compressorBank',null);if(!a){set('compressorBank',defaultCompressorBank);return defaultCompressorBank}return a}
+function renderCompressors(){let all=compressorBank(),q=($('compSearch')?.value||'').trim().toLowerCase(),dev=$('compDeviceFilter')?.value||'',typ=$('compTypeFilter')?.value||'';let list=all.filter(x=>(!dev||x.device===dev)&&(!typ||x.type===typ)&&(!q||Object.values(x).join(' ').toLowerCase().includes(q)));$('compCount').textContent=fa(list.length);$('customCompCount').textContent=fa(all.filter(x=>x.custom).length);$('compressorList').innerHTML='';if(!list.length)$('compressorList').innerHTML='<p class="muted">موردی پیدا نشد؛ می‌توانی مدل را اضافه کنی.</p>';list.forEach(x=>{let d=document.createElement('div');d.className='error-card';d.innerHTML=`<h3><span>${escapeHtml(x.brand)} — ${escapeHtml(x.model)}</span>${x.custom?'<span class="error-chip">شخصی</span>':''}</h3><div class="meta">${escapeHtml(x.device)} | ${escapeHtml(x.type)} | ${escapeHtml(x.refrigerant||'مبرد نامشخص')}</div><button class="light" onclick="showCompressorDetail('${x.id}')">مشاهده مشخصات فنی</button> ${x.custom?`<button onclick="editCompressor('${x.id}')">ویرایش</button> <button class="red" onclick="deleteCompressor('${x.id}')">حذف</button>`:''}<div id="compdetail-${x.id}" class="error-detail hidden"></div>`;$('compressorList').appendChild(d)})}
+function showCompressorDetail(id){let x=compressorBank().find(z=>z.id===id);if(!x)return;let el=$('compdetail-'+id);el.classList.toggle('hidden');let rows=[['کاربرد',x.application],['ظرفیت / توان سرمایشی',x.capacity],['جابجایی حجمی',x.displacement],['ولتاژ و فرکانس',x.voltage],['روغن و مقدار',x.oil],['جریان / توان ورودی',x.electrical],['خازن / درایو',x.start],['اتصالات و ابعاد',x.connections],['روش تست',x.tests],['منبع',x.source]];el.innerHTML=rows.map(([k,v])=>`<p><b>${k}:</b> ${escapeHtml(v||'ثبت نشده')}</p>`).join('')+'<p class="notice">هشدار: مشخصات کمپرسور با پسوند مدل، مبرد، فرکانس و شرایط آزمون تغییر می‌کند. پیش از جایگزینی، کد کامل، مبرد مجاز، ظرفیت در شرایط یکسان، روغن، برق و نقشه اتصالات را با دیتاشیت سازنده تطبیق بده. مقادیر عمومی را مبنای شارژ یا سیم‌بندی قرار نده.</p>'}
+function resetCompressorForm(){['compEditId','compBrand','compModel','compRefrigerant','compApplication','compCapacity','compDisplacement','compVoltage','compOil','compElectrical','compStart','compConnections','compTests','compSource'].forEach(id=>$(id).value='');$('compDevice').value='یخچال و فریزر';$('compType').value='پیستونی';$('compFormTitle').textContent='＋ افزودن کمپرسور / تکمیل مشخصات'}
+function saveCompressor(){let id=$('compEditId').value,x={id:id||'custom-comp-'+Date.now(),device:$('compDevice').value,brand:$('compBrand').value.trim(),model:$('compModel').value.trim(),type:$('compType').value,refrigerant:$('compRefrigerant').value.trim(),application:$('compApplication').value.trim(),capacity:$('compCapacity').value.trim(),displacement:$('compDisplacement').value.trim(),voltage:$('compVoltage').value.trim(),oil:$('compOil').value.trim(),electrical:$('compElectrical').value.trim(),start:$('compStart').value.trim(),connections:$('compConnections').value.trim(),tests:$('compTests').value.trim(),source:$('compSource').value.trim(),custom:true};if(!x.brand||!x.model){alert('برند و مدل کامل کمپرسور الزامی است.');return}let a=compressorBank(),i=a.findIndex(z=>z.id===x.id);if(i>=0)a[i]=x;else a.unshift(x);set('compressorBank',a);resetCompressorForm();renderCompressors();alert('مشخصات کمپرسور ذخیره شد.')}
+function editCompressor(id){let x=compressorBank().find(z=>z.id===id);if(!x)return;let map={compEditId:'id',compBrand:'brand',compModel:'model',compRefrigerant:'refrigerant',compApplication:'application',compCapacity:'capacity',compDisplacement:'displacement',compVoltage:'voltage',compOil:'oil',compElectrical:'electrical',compStart:'start',compConnections:'connections',compTests:'tests',compSource:'source'};Object.entries(map).forEach(([k,v])=>$(k).value=x[v]||'');$('compDevice').value=x.device;$('compType').value=x.type;$('compFormTitle').textContent='ویرایش مشخصات کمپرسور';$('compressors').scrollIntoView({behavior:'smooth'})}
+function deleteCompressor(id){if(!confirm('این رکورد شخصی حذف شود؟'))return;set('compressorBank',compressorBank().filter(x=>x.id!==id));renderCompressors()}
+
+const refrigerants=[
+['R22','HCFC','قدیمی؛ در بسیاری کشورها تحت محدودیت و حذف تدریجی','A1','روغن معدنی یا آلکیل‌بنزن در بسیاری از سامانه‌های قدیمی؛ فقط طبق سازنده','جایگزینی مستقیم بدون بررسی طراحی و روغن مجاز نیست'],
+['R134a','HFC','یخچال‌های قدیمی‌تر، چیلر و برخی سامانه‌های خودرویی','A1','معمولاً POE یا PAG/روغن تعیین‌شده توسط سازنده','با R12 یا مبردهای دیگر بدون بررسی سازگاری جایگزین نشود'],
+['R404A','مخلوط HFC','تبرید تجاری و دمای پایین','A1','معمولاً POE','مخلوط دارای لغزش دمایی کم؛ شارژ مایع طبق دستور سازنده'],
+['R407C','مخلوط HFC','تهویه مطبوع و جایگزینی‌های طراحی‌شده برای R22','A1','معمولاً POE','لغزش دمایی محسوس؛ Dew برای سوپرهیت و Bubble برای سابکول'],
+['R410A','مخلوط HFC','اسپلیت و پمپ حرارتی طراحی‌شده برای R410A','A1','معمولاً POE','فشار کاری بالا؛ تجهیزات و ابزار مخصوص لازم است'],
+['R32','HFC','اسپلیت‌های جدید طراحی‌شده برای R32','A2L','روغن تعیین‌شده توسط سازنده، معمولاً POE','قابل اشتعال ملایم؛ تهویه و ابزار سازگار با A2L ضروری است'],
+['R290','هیدروکربن (پروپان)','یخچال و تجهیزات کوچک طراحی‌شده برای پروپان','A3','روغن طبق کمپرسور و سازنده','بسیار قابل اشتعال؛ فقط تجهیزات و شارژ مجاز مخصوص R290'],
+['R600a','هیدروکربن (ایزوبوتان)','یخچال و فریزر خانگی طراحی‌شده برای R600a','A3','معمولاً روغن مخصوص تعیین‌شده توسط سازنده','بسیار قابل اشتعال؛ مقدار شارژ کم و دقیق طبق پلاک'],
+['R507A','مخلوط HFC','تبرید تجاری و دمای پایین','A1','معمولاً POE','مخلوط نزدیک آزئوتروپ؛ طبق دیتاشیت شارژ شود'],
+['R717','آمونیاک','سردخانه و صنایع تبرید','B2L','روغن سازگار با آمونیاک و نوع کمپرسور','سمی و دارای الزامات ایمنی تخصصی؛ با مس و آلیاژهای مسی ناسازگار'],
+['R744','دی‌اکسیدکربن (CO₂)','تبرید تجاری و صنعتی، سامانه‌های ترانس‌کریتیکال','A1','روغن مخصوص سامانه و کمپرسور','فشار بسیار بالا؛ طراحی، ابزار و تجهیزات ویژه CO₂ لازم است']
+];
+function renderRefrigerants(){let q=($('refSearch')?.value||'').toLowerCase().trim(),a=refrigerants.filter(x=>x.join(' ').toLowerCase().includes(q));$('refrigerantList').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>مبرد</th><th>خانواده</th><th>کاربرد رایج</th><th>رده ایمنی ASHRAE</th><th>روغن رایج</th><th>نکته مهم</th></tr></thead><tbody>'+a.map(x=>'<tr>'+x.map(v=>'<td>'+escapeHtml(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+// Pressure-temperature lookup data: bar(g), selected reference points from Linde/REFPROP chart.
+// Arrays are [temperature C, pressure bar(g)]. Blend entries retain separate dew/bubble curves.
+const ptCurves={
+ 'R134a':{dew:[[-20,0.3],[-10,1.0],[0,1.9],[10,3.1],[20,4.7],[30,6.7],[40,9.2],[50,12.2]]},
+ 'R404A':{bubble:[[-20,2.1],[-10,3.4],[0,5.1],[10,7.3],[20,10.0],[30,13.3],[40,17.3],[50,22.1]],dew:[[-20,2.0],[-10,3.3],[0,5.0],[10,7.1],[20,9.8],[30,13.1],[40,17.1],[50,21.9]]},
+ 'R407C':{bubble:[[-20,1.8],[-10,3.0],[0,4.7],[10,6.8],[20,9.4],[30,12.6],[40,16.5],[50,21.1]],dew:[[-20,1.1],[-10,2.2],[0,3.6],[10,5.4],[20,7.8],[30,10.7],[40,14.4],[50,18.9]]},
+ 'R410A':{bubble:[[-20,3.0],[-10,4.7],[0,7.0],[10,9.9],[20,13.5],[30,17.9],[40,23.2],[50,29.7]],dew:[[-20,3.0],[-10,4.7],[0,7.0],[10,9.8],[20,13.4],[30,17.8],[40,23.2],[50,29.6]]},
+ 'R507A':{dew:[[-20,2.1],[-10,3.5],[0,5.2],[10,7.4],[20,10.2],[30,13.6],[40,17.7],[50,22.6]]},
+ 'R290':{dew:[[-20,1.4],[-10,2.4],[0,3.7],[10,5.4],[20,7.4],[30,9.8],[40,12.7],[50,16.1]]},
+ 'R600a':{dew:[[-20,-0.3],[-10,0.1],[0,0.6],[10,1.2],[20,2.0],[30,3.0],[40,4.3],[50,5.8]]},
+ 'R717':{dew:[[-20,0.9],[-10,1.9],[0,3.3],[10,5.1],[20,7.6],[30,10.7],[40,14.5],[50,19.3]]},
+ 'R744':{dew:[[-20,18.7],[-10,25.5],[0,33.8],[10,44.0],[20,56.3],[30,71.1]]}
+};
+function interpXY(points,x){if(!points||points.length<2||x<points[0][0]||x>points[points.length-1][0])return null;for(let i=0;i<points.length-1;i++){let [x1,y1]=points[i],[x2,y2]=points[i+1];if(x>=x1&&x<=x2)return y1+(y2-y1)*(x-x1)/(x2-x1)}return null}
+function pressureToBarg(v,unit,basis){let k={bar:1,psi:0.0689475729,kPa:0.01,MPa:10}[unit]||1;let bar=v*k;return basis==='absolute'?bar-1.01325:bar}
+function bargToPressure(v,unit,basis){let bar=v+(basis==='absolute'?1.01325:0);let k={bar:1,psi:14.5037738,kPa:100,MPa:0.1}[unit]||1;return bar*k}
+function tempAtPressure(gas,curve,barg){let curves=ptCurves[gas];if(!curves)return null;let pts=curves[curve]||curves.dew;if(!pts)return null;for(let i=0;i<pts.length-1;i++){let [t1,p1]=pts[i],[t2,p2]=pts[i+1];if((barg>=Math.min(p1,p2)&&barg<=Math.max(p1,p2))&&p1!==p2)return t1+(t2-t1)*(barg-p1)/(p2-p1)}return null}
+function ptPressureToTemp(){let gas=$('ptGas').value,curve=$('ptCurve').value,v=Number($('ptPressure').value);if($('ptPressure').value===''){alert('فشار را وارد کن.');return}let barg=pressureToBarg(v,$('ptUnit').value,$('ptBasis').value),t=tempAtPressure(gas,curve,barg);$('ptResult').innerHTML=t===null?'این فشار خارج از محدوده داده‌های ذخیره‌شده است یا منحنی برای این مبرد موجود نیست.':'دمای اشباع '+(curve==='dew'?'بخار (Dew)':'مایع (Bubble)')+': <b>'+fa1(t)+' °C</b><br>فشار معادل: '+fa1(bargToPressure(barg,'bar','gauge'))+' bar(g)';}
+function ptTempToPressure(){let gas=$('ptGas').value,curve=$('ptCurve').value,v=Number($('ptTemp').value);if($('ptTemp').value===''){alert('دما را وارد کن.');return}let curves=ptCurves[gas],pts=curves&&(curves[curve]||curves.dew),barg=interpXY(pts,v);$('ptResult').innerHTML=barg===null?'این دما خارج از محدوده داده‌های ذخیره‌شده است یا منحنی برای این مبرد موجود نیست.':'فشار اشباع: <b>'+fa1(bargToPressure(barg,$('ptUnit').value,$('ptBasis').value))+' '+$('ptUnit').value+'</b><br>منحنی: '+(curve==='dew'?'Dew':'Bubble')+' | مقیاس: '+($('ptBasis').value==='gauge'?'Gauge':'Absolute');}
+function fillSaturationFromPressure(kind){let gas=$(kind==='sh'?'shGas':'scGas').value,curve=kind==='sh'?'dew':'bubble',v=Number($(kind+'Pressure').value),unit=$(kind+'Unit').value,basis=$(kind+'Basis').value;if($(kind+'Pressure').value===''){alert('فشار را وارد کن.');return}let barg=pressureToBarg(v,unit,basis),t=tempAtPressure(gas,curve,barg);if(t===null){alert('برای این فشار، داده معتبر در محدوده جدول پیدا نشد. جدول رسمی همان مبرد را بررسی کن.');return}$(kind==='sh'?'shSat':'scSat').value=(Math.round(t*10)/10).toFixed(1);alert('دمای اشباع '+(kind==='sh'?'Dew':'Bubble')+' برابر '+fa1(t)+' درجه سانتی‌گراد وارد شد.');}
+function calcSH(){let a=Number($('shPipe').value),b=Number($('shSat').value);$('shResult').textContent=Number.isFinite(a)&&Number.isFinite(b)&&$('shPipe').value!==''&&$('shSat').value!==''?fa1(a-b):'ورودی را کامل کن'}
+function calcSC(){let a=Number($('scSat').value),b=Number($('scPipe').value);$('scResult').textContent=Number.isFinite(a)&&Number.isFinite(b)&&$('scPipe').value!==''&&$('scSat').value!==''?fa1(a-b):'ورودی را کامل کن'}
+function fa1(n){return (Math.round(n*10)/10).toLocaleString('fa-IR',{maximumFractionDigits:1})}
+function clearSH(){['shSat','shPipe'].forEach(x=>$(x).value='');$('shResult').textContent='—'}
+function clearSC(){['scSat','scPipe'].forEach(x=>$(x).value='');$('scResult').textContent='—'}
+
+$('monthFilter').value=monthNow();$('reportMonth').value=monthNow();$('expDate').value=today();$('bizName').value=localStorage.getItem('by_bizName')||'تعمیرات لوازم برودتی';$('bizPhone').value=localStorage.getItem('by_bizPhone')||'09163507047';resetInvoice();dashboard();
+$('monthFilter').addEventListener('change',dashboard);$('reportMonth').addEventListener('change',report);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
